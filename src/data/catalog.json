@@ -1,0 +1,1045 @@
+[
+ {
+  "id": "notesviewer-memomanageupdate",
+  "name": "memoManageUpdate",
+  "capability": "Memo Notes Services",
+  "description": "Manages and updates customer or account memo/notes information.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-memolookup",
+  "name": "memoLookup",
+  "capability": "Memo Notes Services",
+  "description": "Retrieves customer or account memo/notes information.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-managememosvc-manage",
+  "name": "ManageMemoSvc.Manage",
+  "capability": "Memo Notes Services",
+  "description": "Executes memo-management operations for customer or account notes.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-managememosvc",
+  "name": "ManageMemoSvc",
+  "capability": "Memo Notes Services",
+  "description": "Provides memo-management operations for customer or account notes.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-memoupdate",
+  "name": "memoupdate",
+  "capability": "Memo Notes Services",
+  "description": "Updates customer or account memo/notes information.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-vpmemoupdtservice",
+  "name": "VpMemoUpdtService",
+  "capability": "Memo Notes Services",
+  "description": "Updates VP-related memo or notes information.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "customer-service-insertpayment",
+  "name": "insertPayment",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-acctpaymentsvc",
+  "name": "AcctPaymentSvc",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwlookupservice",
+  "name": "MWLookupService",
+  "capability": "Payment Related Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-promisetopaysvc",
+  "name": "PromiseToPaySvc",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-purgatoryautopaysvc",
+  "name": "PurgatoryAutopaySvc",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-paymentinfosvc",
+  "name": "PaymentInfoSvc",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-manageautopaysvc",
+  "name": "ManageAutoPaySvc",
+  "capability": "Payment Related Services",
+  "description": "Supports payment lookup, payment processing, payoff, or payment-account updates.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getrewards",
+  "name": "getRewards",
+  "capability": "Payment Related Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getdetails",
+  "name": "getDetails",
+  "capability": "Payment Related Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-fetch",
+  "name": "fetch",
+  "capability": "Other",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-letterupdate",
+  "name": "letterupdate",
+  "capability": "Other",
+  "description": "Updates customer correspondence or letter-related information.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-validategcv",
+  "name": "validateGCV",
+  "capability": "Other",
+  "description": "Validates GCV-related information before downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "collections-cxupdate",
+  "name": "cxUpdate",
+  "capability": "Other",
+  "description": "Updates customer information used by collections/CX workflows.",
+  "portfolio": "Collections"
+ },
+ {
+  "id": "customer-service-transactionactivity",
+  "name": "transactionActivity",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "fraud-fdrloginsvc",
+  "name": "FDRLoginSvc",
+  "capability": "Other",
+  "description": "Supports authentication/login processing for the FDR application.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "customer-service-mwactionsvc-mwaction",
+  "name": "MWactionSvc.MWaction",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cddupdate",
+  "name": "cddUpdate",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-update",
+  "name": "update",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "notesviewer-updatenotes",
+  "name": "updateNotes",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "notesviewer-notateactivitysvc",
+  "name": "NotateActivitySvc",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Notesviewer"
+ },
+ {
+  "id": "customer-service-halolookupservice",
+  "name": "HaloLookupService",
+  "capability": "Other",
+  "description": "Retrieves reference or account information through the Halo lookup service.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "debt-management-collections-getpayoffamount",
+  "name": "getPayoffAmount",
+  "capability": "Other",
+  "description": "Retrieves the current payoff amount for an account.",
+  "portfolio": "Debt Management / Collections"
+ },
+ {
+  "id": "customer-service-liteupdate",
+  "name": "liteupdate",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "debt-management-collections-offerdebit",
+  "name": "offerDebit",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Debt Management / Collections"
+ },
+ {
+  "id": "customer-service-updateregflag",
+  "name": "updateRegFlag",
+  "capability": "Other",
+  "description": "Updates registration or eligibility-related status flags.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwactionsvc",
+  "name": "MWactionSvc",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getsecuritycode",
+  "name": "getSecurityCode",
+  "capability": "Other",
+  "description": "Retrieves or validates an account security code.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-compcodeupdate",
+  "name": "compcodeupdate",
+  "capability": "Other",
+  "description": "Updates company or compensation-code information.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getaccountdetails",
+  "name": "getaccountDetails",
+  "capability": "Other",
+  "description": "Retrieves detailed account information for servicing workflows.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-lookup",
+  "name": "lookup",
+  "capability": "Other",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-serviceflagupdate",
+  "name": "ServiceFlagUpdate",
+  "capability": "Other",
+  "description": "Updates service or account status flags used by downstream workflows.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-graduationsvc",
+  "name": "GraduationSvc",
+  "capability": "Other",
+  "description": "Supports account graduation or status-transition processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-bonusregistrationsvc",
+  "name": "BonusRegistrationSvc",
+  "capability": "Other",
+  "description": "Supports bonus registration and associated account processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwsybaseintsvc",
+  "name": "MWSybaseIntSvc",
+  "capability": "Other",
+  "description": "Provides middleware integration with Sybase-based systems.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-enrollmentsvc",
+  "name": "EnrollmentSvc",
+  "capability": "Other",
+  "description": "Supports customer or account enrollment processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-accountdetailssvc",
+  "name": "AccountDetailsSvc",
+  "capability": "Other",
+  "description": "Provides account-detail retrieval for downstream servicing applications.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwupdatemembershipsvc",
+  "name": "MWUpdateMembershipSvc",
+  "capability": "Other",
+  "description": "Updates customer membership information through middleware.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getealertsvc",
+  "name": "GetEAlertSvc",
+  "capability": "Other",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-fdrdatalinksvc",
+  "name": "fdrDataLinkSvc",
+  "capability": "Other",
+  "description": "Provides middleware data integration with FDR.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-enrollment",
+  "name": "enrollment",
+  "capability": "Other",
+  "description": "Supports enrollment processing for the customer or account.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-updatecharge",
+  "name": "updateCharge",
+  "capability": "Other",
+  "description": "Updates charge-related information associated with an account or transaction.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-zipcodelookupservice",
+  "name": "ZipCodeLookupService",
+  "capability": "Other",
+  "description": "Retrieves ZIP-code reference information used for address or customer processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getaccountnumber",
+  "name": "getAccountNumber",
+  "capability": "Other",
+  "description": "Retrieves the account number associated with a customer or request.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-gtm-health-check-jsp",
+  "name": "GTM_health_check.jsp",
+  "capability": "Other",
+  "description": "Checks availability and health of the GTM application endpoint.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-health-check-jsp",
+  "name": "health_check.jsp",
+  "capability": "Other",
+  "description": "Checks application/service availability and health.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-marketingprefsvc",
+  "name": "MarketingPrefSvc",
+  "capability": "Other",
+  "description": "Retrieves or updates customer marketing preferences.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-addauthuser",
+  "name": "addAuthUser",
+  "capability": "Other",
+  "description": "Adds or provisions an authorized user on an account.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-ctcservice",
+  "name": "CTCService",
+  "capability": "Other",
+  "description": "Provides CTC-related customer or transaction processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mservice",
+  "name": "MService",
+  "capability": "Other",
+  "description": "Provides middleware integration or processing for a specific downstream application capability.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-pos116lookupservice",
+  "name": "POS116LookupService",
+  "capability": "Other",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-ficoenrollmentsvc",
+  "name": "ficoEnrollmentSvc",
+  "capability": "Other",
+  "description": "Supports FICO-related enrollment processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-gethouseholdssn",
+  "name": "getHouseholdSSN",
+  "capability": "Other",
+  "description": "Retrieves authorized household-level SSN information for verification or servicing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getprefixlistdetails",
+  "name": "getPrefixListDetails",
+  "capability": "Other",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwcreditlimitsvc",
+  "name": "MWCreditLimitSvc",
+  "capability": "Credit Line Services",
+  "description": "Supports credit-line, credit-limit, or line-management activities for customer accounts.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-creditlookupservice",
+  "name": "CreditLookupService",
+  "capability": "Credit Line Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-creditupdate",
+  "name": "creditupdate",
+  "capability": "Credit Line Services",
+  "description": "Updates credit-line, credit-limit, or line-management activities for customer accounts.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cliupdate",
+  "name": "cliupdate",
+  "capability": "Credit Line Services",
+  "description": "Updates credit-line, credit-limit, or line-management activities for customer accounts.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwenrollphonegenerat",
+  "name": "MWEnrollPhoneGenerat",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports enrollment processing for the customer or account.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-verifyotp-wsdl",
+  "name": "verifyotp.wsdl",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Validates information before it is processed by the downstream system.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-generateotp-wsdl",
+  "name": "generateotp.wsdl",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-phonesearch-wsdl",
+  "name": "phonesearch.wsdl",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwverifyotpservice",
+  "name": "MWVerifyOTPService",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Validates information before it is processed by the downstream system.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getdatalinkdetails",
+  "name": "getDatalinkDetails",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getdataupdatedetails",
+  "name": "getDataUpdateDetails",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Updates customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-generateotpsvc",
+  "name": "GenerateOTPsvc",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-verifyotpsvc",
+  "name": "VerifyOTPsvc",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Validates information before it is processed by the downstream system.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cardsecurityservice",
+  "name": "CardSecurityService",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-sendemailservice",
+  "name": "SendEmailService",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-pinupdateservice",
+  "name": "PinUpdateService",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Updates customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-pinlkpservice",
+  "name": "PinLkpService",
+  "capability": "Customer Verification Services Email OTP Verify",
+  "description": "Supports customer identity verification using email, OTP, or related validation checks.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cdrncaseinq",
+  "name": "CDRNCaseInq",
+  "capability": "Customer Transaction service: ACM Case Service",
+  "description": "Supports customer transaction and ACM case-related processing used during servicing activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cardholderactivity",
+  "name": "cardHolderActivity",
+  "capability": "Customer Transaction service: ACM Case Service",
+  "description": "Supports customer transaction and ACM case-related processing used during servicing activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-gettransactionssvc",
+  "name": "GetTransactionsSvc",
+  "capability": "Customer Transaction service: ACM Case Service",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-electronicbillpref",
+  "name": "electronicBillPref",
+  "capability": "Customer Transaction service: ACM Case Service",
+  "description": "Supports customer transaction and ACM case-related processing used during servicing activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-balanceinqsvc",
+  "name": "BalanceInqSvc",
+  "capability": "Customer Transaction service: ACM Case Service",
+  "description": "Supports customer transaction and ACM case-related processing used during servicing activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-createcase",
+  "name": "CreateCase",
+  "capability": "Create Account Services",
+  "description": "Creates or provisions the requested customer, account, or user information.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-accountlookupsv",
+  "name": "AccountLookUpSv",
+  "capability": "Create Account Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-accountupdatesvc",
+  "name": "AccountUpdateSvc",
+  "capability": "Create Account Services",
+  "description": "Updates creation and setup of customer or account records.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-acctlookup",
+  "name": "acctLookup",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getacctlookup",
+  "name": "getAcctlookup",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-accountlookup",
+  "name": "accountlookup",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getacctlookupgenrest",
+  "name": "getAcctlookupGenRest",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getplid",
+  "name": "getPlid",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mfggenericservice",
+  "name": "MfgGenericService",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves customer, account, or account-reference information for downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-acctlookupservice",
+  "name": "AcctLookupService",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getsubacctdetails",
+  "name": "getSubAcctDetails",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-vp-acctlkp-svc",
+  "name": "VP__AcctLkp_svc",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves customer, account, or account-reference information for downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-managedemographicssv",
+  "name": "ManageDemographicsSv",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves customer, account, or account-reference information for downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-manageaccountsvc",
+  "name": "ManageAccountSvc",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves customer, account, or account-reference information for downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-alphalookup",
+  "name": "alphalookup",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-ivracctlookupsvc",
+  "name": "IVRAcctLookupSvc",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-custdetailssvc",
+  "name": "CustDetailsSvc",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves customer, account, or account-reference information for downstream processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getaccountholderdeta",
+  "name": "GetAccountHolderDeta",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getallaccountdetails",
+  "name": "getAllAccountDetails",
+  "capability": "Account Lookup Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-pinacctlookupservice",
+  "name": "PinAcctLookupService",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-sypimultiacctlookups",
+  "name": "SyPiMultiAcctLookupS",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-account-lookup",
+  "name": "account-lookup",
+  "capability": "Account Lookup Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwrealtimephonesearc",
+  "name": "MWRealTimePhoneSearc",
+  "capability": "Customer Contact Services",
+  "description": "Supports retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-emailalertservice",
+  "name": "EmailAlertService",
+  "capability": "Customer Contact Services",
+  "description": "Supports retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-updatecontactdetails",
+  "name": "updateContactDetails",
+  "capability": "Customer Contact Services",
+  "description": "Updates retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-phonesearchservice",
+  "name": "PhoneSearchService",
+  "capability": "Customer Contact Services",
+  "description": "Supports retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-phonesearchsvc",
+  "name": "PhoneSearchSvc",
+  "capability": "Customer Contact Services",
+  "description": "Supports retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getphonenumbers",
+  "name": "getPhoneNumbers",
+  "capability": "Customer Contact Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-putphonenumbers",
+  "name": "putPhoneNumbers",
+  "capability": "Customer Contact Services",
+  "description": "Supports retrieval or maintenance of customer contact information and communication details.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-rwdredemptionreversa",
+  "name": "RwdRedemptionReversa",
+  "capability": "Value Add Services",
+  "description": "Provides supplemental customer or account services used to support servicing workflows.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-rewardlookupservice",
+  "name": "RewardLookupService",
+  "capability": "Value Add Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-rewardsservice",
+  "name": "RewardsService",
+  "capability": "Value Add Services",
+  "description": "Provides supplemental customer or account services used to support servicing workflows.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-pointredemptionsvc",
+  "name": "PointRedemptionSvc",
+  "capability": "Value Add Services",
+  "description": "Provides supplemental customer or account services used to support servicing workflows.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-disputehistoryinfo",
+  "name": "disputeHistoryInfo",
+  "capability": "Disputes",
+  "description": "Supports dispute-related case or transaction processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "risk-imlookupv1",
+  "name": "ImLookupv1",
+  "capability": "LossMit Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Risk"
+ },
+ {
+  "id": "risk-lmlookupsvc",
+  "name": "LMLookupSvc",
+  "capability": "LossMit Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Risk"
+ },
+ {
+  "id": "risk-accountupdatesvc",
+  "name": "AccountUpdateSvc",
+  "capability": "LossMit Services",
+  "description": "Updates loss-mitigation workflows and related account processing.",
+  "portfolio": "Risk"
+ },
+ {
+  "id": "fraud-getfraudupdate",
+  "name": "getFraudUpdate",
+  "capability": "Fraud Services",
+  "description": "Updates fraud-related validation, investigation, and account-processing workflows.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "fraud-sixupdate",
+  "name": "sIxUpdate",
+  "capability": "Fraud Services",
+  "description": "Updates fraud-related validation, investigation, and account-processing workflows.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "fraud-updateinvestigations",
+  "name": "UpdateInvestigations",
+  "capability": "Fraud Services",
+  "description": "Updates fraud-related validation, investigation, and account-processing workflows.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "fraud-updatebehaviordetail",
+  "name": "updateBehaviorDetail",
+  "capability": "Fraud Services",
+  "description": "Updates fraud-related validation, investigation, and account-processing workflows.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "fraud-fraudsuspenddtmod",
+  "name": "FraudSuspendDtMod",
+  "capability": "Fraud Services",
+  "description": "Supports fraud-related validation, investigation, and account-processing workflows.",
+  "portfolio": "Fraud"
+ },
+ {
+  "id": "customer-service-creditbalancerefund",
+  "name": "creditBalanceRefund",
+  "capability": "Payment Reallocation: Auth User Services",
+  "description": "Supports authorized-user processing associated with payment reallocation activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-reallocation",
+  "name": "reallocation",
+  "capability": "Payment Reallocation: Auth User Services",
+  "description": "Supports authorized-user processing associated with payment reallocation activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-updatemwauth",
+  "name": "updateMWAuth",
+  "capability": "Auth User Services",
+  "description": "Supports authorized-user or authentication-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getauthuser",
+  "name": "getAuthUser",
+  "capability": "Auth User Services",
+  "description": "Supports authorized-user or authentication-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-authuserupdate",
+  "name": "authUserUpdate",
+  "capability": "Auth User Services",
+  "description": "Supports authorized-user or authentication-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-authbuyerlookupall",
+  "name": "AuthBuyerLookupAll",
+  "capability": "Auth User Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-authbuyerlookup",
+  "name": "AuthBuyerLookup",
+  "capability": "Auth User Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwauthshellsvc",
+  "name": "MWAuthShellSvc",
+  "capability": "Auth User Services",
+  "description": "Supports authorized-user or authentication-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getmerchantdetails",
+  "name": "getmerchantDetails",
+  "capability": "Merchant Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-fdrmrchlookupsvc",
+  "name": "FDRMrchLookupSvc",
+  "capability": "Merchant Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-storelookupservice",
+  "name": "StoreLookupService",
+  "capability": "Merchant Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-apexlookup",
+  "name": "apexlookup",
+  "capability": "Merchant Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-bclookup",
+  "name": "bclookup",
+  "capability": "Merchant Services",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getdiscount",
+  "name": "getDiscount",
+  "capability": "Merchant Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getptcdetails",
+  "name": "getptcDetails",
+  "capability": "Merchant Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-wwrupdate",
+  "name": "wwrUpdate",
+  "capability": "Letter Services",
+  "description": "Updates customer correspondence and letter generation or update activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwlettersvc",
+  "name": "MWLetterSvc",
+  "capability": "Letter Services",
+  "description": "Supports customer correspondence and letter generation or update activities.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-mwretailpromoinfosvc",
+  "name": "mwRetailPromoInfoSvc",
+  "capability": "Promotions",
+  "description": "Supports promotional offer, enrollment, or eligibility-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-promotionactivity",
+  "name": "promotionActivity",
+  "capability": "Promotions",
+  "description": "Supports promotional offer, enrollment, or eligibility-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-eligiblepromsvc",
+  "name": "EligiblePromSvc",
+  "capability": "Promotions",
+  "description": "Supports promotional offer, enrollment, or eligibility-related processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-onlinecardactivation",
+  "name": "OnlineCardActivation",
+  "capability": "Card Activation",
+  "description": "Supports card activation and related account validation processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-getvaupdatedetails",
+  "name": "getVAUpdateDetails",
+  "capability": "Card Activation",
+  "description": "Updates card activation and related account validation processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-cardauthlookup",
+  "name": "cardAuthLookup",
+  "capability": "Card Activation",
+  "description": "Performs a lookup against a downstream system or reference data source.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "customer-service-updatecard",
+  "name": "updateCard",
+  "capability": "Card Activation",
+  "description": "Updates card activation and related account validation processing.",
+  "portfolio": "Customer Service"
+ },
+ {
+  "id": "debt-management-collections-getmisclkpupd",
+  "name": "getMiscLkpUpd",
+  "capability": "Delinquent Services",
+  "description": "Retrieves information from a downstream system for the consuming application.",
+  "portfolio": "Debt Management / Collections"
+ },
+ {
+  "id": "debt-management-collections-infoupdate",
+  "name": "infoUpdate",
+  "capability": "Delinquent Services",
+  "description": "Updates delinquent-account lookup, status, or collections-related processing.",
+  "portfolio": "Debt Management / Collections"
+ }
+]
