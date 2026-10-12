@@ -3,9 +3,9 @@ import { Box, IconButton, InputAdornment, OutlinedInput, Table, TableBody, Table
 import { ArrowRight, ExternalLink, Search, X } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip as ChartTip, XAxis, YAxis } from 'recharts';
 import { Tile } from '../components/KpiRow';
-import { Num, Panel, Sparkline, StatusIcon, StatusPill } from '../components/ui';
+import { IrcToggle, Num, Panel, Sparkline, StatusIcon, StatusPill } from '../components/ui';
 import { connectorName } from '../connectors/registry';
-import { duration, PORTFOLIO_LABEL, sev, SVC_LABEL, summarise, toStatus, trend, type HealthData, type Incident, type PortfolioHealth, type ServiceHealth } from '../data/health';
+import { duration, portfolioCode, PORTFOLIO_LABEL, sev, SVC_LABEL, summarise, toStatus, trend, type HealthData, type Incident, type PortfolioHealth, type ServiceHealth } from '../data/health';
 import { FONT } from '../theme';
 
 const PERIODS = [{ days: 1, label: '24 hours' }, { days: 7, label: '7 days' }, { days: 30, label: '30 days' }];
@@ -19,7 +19,9 @@ const when = (iso: string) => new Date(iso).toLocaleString('en-US', { month: 'sh
 
 function PortfolioCard({ p, selected, onSelect, spark }: { p: PortfolioHealth; selected: boolean; onSelect: () => void; spark: number[] }) {
   const { ops } = useTheme();
-  const s = toStatus(p.status);
+  const empty = p.total === 0;
+  const s = empty ? 'idle' : toStatus(p.status);
+  const code = portfolioCode(p.name);
   const healthy = p.total - p.affected.length;
   return (
     <Box component="button" type="button" onClick={onSelect} aria-pressed={selected}
@@ -35,8 +37,11 @@ function PortfolioCard({ p, selected, onSelect, spark }: { p: PortfolioHealth; s
         '&::before': { content: '""', position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, bgcolor: ops.status[s] },
       }}>
       <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
-        <Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: '0.98rem', lineHeight: 1.25 }}>{p.name}</Typography>
-        <StatusPill status={s} label={PORTFOLIO_LABEL[p.status]} />
+        <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 0.75, minWidth: 0 }}>
+          <Typography sx={{ fontFamily: FONT.display, fontWeight: 650, fontSize: '0.98rem', lineHeight: 1.25 }}>{p.name}</Typography>
+          {code && <Box component="span" sx={{ fontFamily: FONT.mono, fontSize: '0.68rem', fontWeight: 600, color: 'text.secondary', border: `1px solid ${ops.lineStrong}`, borderRadius: 0.75, px: 0.5, lineHeight: 1.5 }}>{code}</Box>}
+        </Box>
+        <StatusPill status={s} label={empty ? 'Not mapped' : PORTFOLIO_LABEL[p.status]} />
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 2 }}>
@@ -44,7 +49,7 @@ function PortfolioCard({ p, selected, onSelect, spark }: { p: PortfolioHealth; s
           <Typography sx={{ fontFamily: FONT.display, fontVariantNumeric: 'tabular-nums', fontSize: '2rem', fontWeight: 650, lineHeight: 1, color: p.affected.length ? ops.status[s] : 'text.primary' }}>
             {p.affected.length}
           </Typography>
-          <Typography variant="caption" color="text.secondary">of {p.total} {p.total === 1 ? "service" : "services"} affected</Typography>
+          <Typography variant="caption" color="text.secondary">{empty ? 'services mapped' : `of ${p.total} ${p.total === 1 ? 'service' : 'services'} affected`}</Typography>
         </Box>
         <Box sx={{ width: 96, flexShrink: 0 }} title="Incidents opened per day, last 14 days">
           <Sparkline values={spark} color={p.affected.length ? ops.status[s] : ops.muted} />
@@ -54,6 +59,7 @@ function PortfolioCard({ p, selected, onSelect, spark }: { p: PortfolioHealth; s
       {/* Health split: down, degraded, healthy */}
       <Box role="img" aria-label={`${p.down} down, ${p.degraded} degraded, ${healthy} healthy`}
         sx={{ display: 'flex', gap: '2px', height: 6, borderRadius: 3, overflow: 'hidden' }}>
+        {empty && <Box sx={{ flex: 1, bgcolor: ops.raised }} />}
         {p.down > 0 && <Box sx={{ flex: `${p.down} 0 6px`, bgcolor: ops.status.critical }} />}
         {p.degraded > 0 && <Box sx={{ flex: `${p.degraded} 0 6px`, bgcolor: ops.status.warning }} />}
         <Box sx={{ flex: `${healthy} 0 0`, bgcolor: ops.status.ok, opacity: 0.55 }} />
@@ -73,8 +79,9 @@ function PortfolioCard({ p, selected, onSelect, spark }: { p: PortfolioHealth; s
 
 /* ---------- incident trend ---------- */
 
-function IncidentTrend({ incidents, asOf, days, scope, onClearService }: {
+function IncidentTrend({ incidents, asOf, days, scope, onClearService, irc, onIrc }: {
   incidents: Incident[]; asOf: string; days: number; scope: { label: string; isService: boolean }; onClearService: () => void;
+  irc: boolean; onIrc: (v: boolean) => void;
 }) {
   const { ops } = useTheme();
   const data = useMemo(() => trend(incidents, asOf, days), [incidents, asOf, days]);
@@ -91,10 +98,11 @@ function IncidentTrend({ incidents, asOf, days, scope, onClearService }: {
             <IconButton size="small" onClick={onClearService} aria-label="Show the whole portfolio" sx={{ p: 0.1, color: 'inherit' }}><X size={12} /></IconButton>
           )}
         </Box>
-        <Typography variant="caption" color="text.secondary" sx={{ ml: 'auto' }}>
-          <Num>{recent.length}</Num> incidents · <Num>{open}</Num> open
-        </Typography>
+        <Box sx={{ ml: 'auto' }}><IrcToggle value={irc} onChange={onIrc} /></Box>
       </Box>
+      <Typography variant="caption" color="text.secondary">
+        <Num>{recent.length}</Num> {irc ? 'major' : 'single-user'} incidents · <Num>{open}</Num> open
+      </Typography>
       <Box sx={{ height: 170 }} role="img" aria-label={`${recent.length} incidents for ${scope.label} in the selected period`}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 6, right: 4, bottom: 0, left: -22 }}>
@@ -104,14 +112,14 @@ function IncidentTrend({ incidents, asOf, days, scope, onClearService }: {
             <ChartTip cursor={{ fill: ops.accentSoft }}
               contentStyle={{ background: ops.raised, border: `1px solid ${ops.lineStrong}`, borderRadius: 6, fontSize: 12, color: ops.text }}
               labelStyle={{ color: ops.muted }} itemStyle={{ color: ops.text, padding: 0 }}
-              formatter={(v: number) => [v, 'Incidents opened']} />
-            <Bar dataKey="incidents" fill={ops.accent} radius={[3, 3, 0, 0]} maxBarSize={22} animationDuration={300} />
+              formatter={(v: number) => [v, irc ? 'Major incidents opened' : 'Single-user incidents opened']} />
+            <Bar dataKey="incidents" fill={irc ? ops.accent : ops.series[1]} radius={[3, 3, 0, 0]} maxBarSize={22} animationDuration={300} />
           </BarChart>
         </ResponsiveContainer>
       </Box>
       <Box sx={{ borderTop: `1px solid ${ops.line}`, pt: 1 }}>
         <Typography variant="overline" color="text.secondary">Recent incidents</Typography>
-        {recent.length === 0 && <Typography variant="caption" color="text.secondary" component="div" sx={{ py: 1 }}>No incidents in this period.</Typography>}
+        {recent.length === 0 && <Typography variant="caption" color="text.secondary" component="div" sx={{ py: 1 }}>{irc ? 'No major incidents in this period.' : 'No single-user incidents in this period.'}</Typography>}
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, maxHeight: 212, overflowY: 'auto' }}>
           {recent.slice(0, 12).map((i) => (
             <Box component="li" key={i.id + i.serviceId} sx={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto', columnGap: 1, alignItems: 'baseline', py: 0.6, borderBottom: `1px solid ${ops.line}`, '&:last-of-type': { borderBottom: 0 } }}>
@@ -139,7 +147,7 @@ function IncidentTrend({ incidents, asOf, days, scope, onClearService }: {
 
 /* ---------- drill-down ---------- */
 
-function DrillDown({ p, data, days, onClose }: { p: PortfolioHealth; data: HealthData; days: number; onClose: () => void }) {
+function DrillDown({ p, data, days, onClose, irc, onIrc }: { p: PortfolioHealth; data: HealthData; days: number; onClose: () => void; irc: boolean; onIrc: (v: boolean) => void }) {
   const { ops } = useTheme();
   const [show, setShow] = useState<'affected' | 'all'>(p.affected.length ? 'affected' : 'all');
   const [query, setQuery] = useState('');
@@ -164,7 +172,7 @@ function DrillDown({ p, data, days, onClose }: { p: PortfolioHealth; data: Healt
 
   return (
     <Panel pad={false} title={p.name}
-      meta={p.affected.length ? `${p.down} down · ${p.degraded} degraded · ${p.total - p.affected.length} healthy` : `All ${p.total} services healthy`}
+      meta={p.total === 0 ? 'No services are mapped to this portfolio yet. Add them to src/data/catalog.json.' : p.affected.length ? `${p.down} down · ${p.degraded} degraded · ${p.total - p.affected.length} healthy` : `All ${p.total} services healthy`}
       action={
         <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <StatusPill status={toStatus(p.status)} label={PORTFOLIO_LABEL[p.status]} />
@@ -187,7 +195,7 @@ function DrillDown({ p, data, days, onClose }: { p: PortfolioHealth; data: Healt
                 <TableCell>Service</TableCell>
                 <TableCell>Impact</TableCell>
                 <TableCell align="right">Since</TableCell>
-                <TableCell align="right">Incidents</TableCell>
+                <TableCell align="right">{irc ? 'Major incidents' : 'Single-user'}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -225,7 +233,7 @@ function DrillDown({ p, data, days, onClose }: { p: PortfolioHealth; data: Healt
           </Table>
         </TableContainer>
         <Box sx={{ p: 2.25, borderLeft: { lg: `1px solid ${ops.line}` }, borderTop: { xs: `1px solid ${ops.line}`, lg: 0 }, minWidth: 0 }}>
-          <IncidentTrend incidents={incidents} asOf={data.asOf} days={days}
+          <IncidentTrend incidents={incidents} asOf={data.asOf} days={days} irc={irc} onIrc={onIrc}
             scope={{ label: svc ? svc.name : `All ${p.name} services`, isService: !!svc }} onClearService={() => setSvcId(null)} />
         </Box>
       </Box>
@@ -238,7 +246,10 @@ function DrillDown({ p, data, days, onClose }: { p: PortfolioHealth; data: Healt
 export function ServiceHealthView({ data }: { data: HealthData }) {
   const { ops } = useTheme();
   const [days, setDays] = useState(7);
+  const [irc, setIrc] = useState(true);
   const portfolios = useMemo(() => summarise(data), [data]);
+  // Health comes from the full data; every incident view follows the IRC-Managed toggle.
+  const shown = useMemo(() => ({ ...data, incidents: data.incidents.filter((i) => i.ircManaged === irc) }), [data, irc]);
   const [selected, setSelected] = useState<string | null>(() => portfolios.find((p) => p.status !== 'healthy')?.name ?? null);
   const drillRef = useRef<HTMLDivElement>(null);
 
@@ -252,8 +263,10 @@ export function ServiceHealthView({ data }: { data: HealthData }) {
   }
   const capList = [...caps.entries()].sort((a, b) => b[1].down + b[1].degraded - (a[1].down + a[1].degraded));
   const capMax = Math.max(1, ...capList.map(([, c]) => c.down + c.degraded));
-  const open = data.incidents.filter((i) => i.state === 'Open');
-  const major = open.filter((i) => i.priority <= 'P2').length;
+  const openAll = data.incidents.filter((i) => i.state === 'Open');
+  const open = openAll.filter((i) => i.ircManaged);
+  const singleOpen = openAll.length - open.length;
+  const major = open.filter((i) => i.priority === 'P1').length;
   const healthyPct = ((data.services.length - affected.length) / data.services.length) * 100;
   const current = portfolios.find((p) => p.name === selected) ?? null;
 
@@ -267,8 +280,8 @@ export function ServiceHealthView({ data }: { data: HealthData }) {
     <>
       <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1.5 }}>
         <Box sx={{ mr: 'auto' }}>
-          <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Middleware service health</Typography>
-          <Typography variant="caption" color="text.secondary">Workstation services by portfolio. Select a portfolio to see what is affected and why.</Typography>
+          <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Service Watch</Typography>
+          <Typography variant="caption" color="text.secondary">Middleware health for every Workstation portfolio. Select a portfolio to see what is affected, why, and how often it breaks.</Typography>
         </Box>
         <ToggleButtonGroup size="small" exclusive value={days} onChange={(_, v) => v && setDays(v)} aria-label="Incident period">
           {PERIODS.map((p) => <ToggleButton key={p.days} value={p.days}>{p.label}</ToggleButton>)}
@@ -283,19 +296,19 @@ export function ServiceHealthView({ data }: { data: HealthData }) {
           status={affected.some((s) => s.status === 'down') ? 'critical' : affected.length ? 'warning' : 'ok'}
           note={`${affected.filter((s) => s.status === 'down').length} down · ${affected.filter((s) => s.status === 'degraded').length} degraded`} />
         <Tile label="Capabilities affected" value={`${caps.size}`} status={caps.size ? 'warning' : 'ok'} note={capList[0] ? `Most affected: ${capList[0][0]}` : 'None'} />
-        <Tile label="Open incidents" value={`${open.length}`} status={major ? 'critical' : open.length ? 'warning' : 'ok'} note={`${major} at P1 or P2`} />
+        <Tile label="Open major incidents" value={`${open.length}`} status={major ? 'critical' : open.length ? 'warning' : 'ok'} note={`${major} at P1 · ${singleOpen} single-user open`} />
         <Tile label="Services healthy" value={healthyPct.toFixed(1)} unit="%" status="ok" note={`${data.services.length - affected.length} of ${data.services.length} monitored`} />
       </Box>
 
       <Box sx={{ display: 'grid', gap: 1.25, gridTemplateColumns: { xs: 'minmax(0,1fr)', sm: 'repeat(2, minmax(0,1fr))', md: 'repeat(3, minmax(0,1fr))', xl: `repeat(${Math.min(6, portfolios.length)}, minmax(0,1fr))` } }}>
         {portfolios.map((p) => (
           <PortfolioCard key={p.name} p={p} selected={selected === p.name} onSelect={() => pick(p.name)}
-            spark={trend(data.incidents.filter((i) => i.portfolio === p.name), data.asOf, 14).map((b) => b.incidents)} />
+            spark={trend(shown.incidents.filter((i) => i.portfolio === p.name), data.asOf, 14).map((b) => b.incidents)} />
         ))}
       </Box>
 
       <Box ref={drillRef} sx={{ scrollMarginTop: 72 }}>
-        {current ? <DrillDown p={current} data={data} days={days} onClose={() => setSelected(null)} /> : (
+        {current ? <DrillDown p={current} data={shown} days={days} irc={irc} onIrc={setIrc} onClose={() => setSelected(null)} /> : (
           <Box sx={{ border: `1px dashed ${ops.lineStrong}`, borderRadius: 1.5, py: 3, textAlign: 'center', color: 'text.secondary' }}>
             Select a portfolio above to see its services, impact and incident trend.
           </Box>
@@ -303,8 +316,9 @@ export function ServiceHealthView({ data }: { data: HealthData }) {
       </Box>
 
       <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { xs: 'minmax(0,1fr)', lg: 'minmax(0,1.7fr) minmax(0,1fr)' } }}>
-        <Panel title="Incident trend, all portfolios" meta="Incidents opened across every monitored service">
-          <IncidentTrendAll data={data} days={days} />
+        <Panel title="Incident trend, all portfolios" meta={irc ? 'Major incidents opened across every monitored service' : 'Single-user incidents opened across every monitored service'}
+          action={<IrcToggle value={irc} onChange={setIrc} />}>
+          <IncidentTrendAll data={shown} days={days} irc={irc} />
         </Panel>
         <Panel title="Affected capabilities" meta={capList.length ? 'Services down or degraded, by Workstation capability' : 'Nothing affected right now'}>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -334,7 +348,7 @@ export function ServiceHealthView({ data }: { data: HealthData }) {
   );
 }
 
-function IncidentTrendAll({ data, days }: { data: HealthData; days: number }) {
+function IncidentTrendAll({ data, days, irc }: { data: HealthData; days: number; irc: boolean }) {
   const { ops } = useTheme();
   const points = useMemo(() => trend(data.incidents, data.asOf, days), [data, days]);
   const tick = { fill: ops.muted, fontSize: 11, fontFamily: FONT.mono };
@@ -346,8 +360,8 @@ function IncidentTrendAll({ data, days }: { data: HealthData; days: number }) {
           <XAxis dataKey="t" tick={tick} tickLine={false} axisLine={{ stroke: ops.lineStrong }} minTickGap={28} />
           <YAxis tick={tick} tickLine={false} axisLine={false} allowDecimals={false} width={48} />
           <ChartTip cursor={{ fill: ops.accentSoft }} contentStyle={{ background: ops.raised, border: `1px solid ${ops.lineStrong}`, borderRadius: 6, fontSize: 12, color: ops.text }}
-            labelStyle={{ color: ops.muted }} itemStyle={{ color: ops.text, padding: 0 }} formatter={(v: number) => [v, 'Incidents opened']} />
-          <Bar dataKey="incidents" fill={ops.accent} radius={[3, 3, 0, 0]} maxBarSize={26} animationDuration={300} />
+            labelStyle={{ color: ops.muted }} itemStyle={{ color: ops.text, padding: 0 }} formatter={(v: number) => [v, irc ? 'Major incidents opened' : 'Single-user incidents opened']} />
+          <Bar dataKey="incidents" fill={irc ? ops.accent : ops.series[1]} radius={[3, 3, 0, 0]} maxBarSize={26} animationDuration={300} />
         </BarChart>
       </ResponsiveContainer>
     </Box>

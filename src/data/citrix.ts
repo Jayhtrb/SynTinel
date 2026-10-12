@@ -7,6 +7,8 @@ export interface CitrixSite { id: string; platform: Platform; region: string; se
 export interface CitrixIncident {
   id: string; siteId: string | null; priority: 'P1' | 'P2' | 'P3' | 'P4'; state: 'Open' | 'Resolved';
   openedAt: string; resolvedAt?: string; summary: string; source: ConnectorId; url?: string;
+  /** IRC-Managed major incident (true) or a single-user ticket (false). */
+  ircManaged: boolean;
 }
 export interface CitrixData { asOf: string; live: boolean; sites: CitrixSite[]; incidents: CitrixIncident[]; sampleRegions?: string }
 
@@ -28,7 +30,8 @@ export function analyse(data: CitrixData): SiteView[] {
     const baseline = base && Math.abs(base.ts - (last.ts - WEEK)) <= 2 * 3600000 ? base.sessions : null;
     const delta = baseline && baseline >= CITRIX_RULES.minBaseline ? (current - baseline) / baseline : null;
     const incidents = data.incidents.filter((i) => i.siteId === s.id);
-    const open = incidents.filter((i) => i.state === 'Open');
+    // Only IRC-managed (major) incidents flag a site; single-user tickets do not.
+    const open = incidents.filter((i) => i.state === 'Open' && i.ircManaged);
     const peak24h = Math.max(0, ...s.series.filter((p) => p.ts >= (last?.ts ?? 0) - 86400000).map((p) => p.sessions));
 
     let status: Status = 'ok';
@@ -39,7 +42,7 @@ export function analyse(data: CitrixData): SiteView[] {
     }
     if (open.length) {
       const dropped = status !== 'ok';
-      const n = `${open.length} open incident${open.length > 1 ? 's' : ''}`;
+      const n = `${open.length} open major incident${open.length > 1 ? 's' : ''}`;
       if (open.some((i) => i.priority === 'P1')) status = 'critical';
       else if (!dropped) status = 'warning';
       reason = dropped ? `${reason} · ${n}` : n;
@@ -102,10 +105,22 @@ export function sampleCitrix(): CitrixData {
 
   const iso = (ms: number) => new Date(ms).toISOString();
   const incidents: CitrixIncident[] = [
-    { id: 'INC4182390', siteId: 'azure-us-east', priority: 'P2', state: 'Open', openedAt: iso(SAMPLE_ASOF - 95 * 60000), summary: 'Citrix Azure US East: session launches failing, VDAs unregistering', source: 'servicenow' },
-    { id: 'PD-20417', siteId: 'azure-us-east', priority: 'P3', state: 'Open', openedAt: iso(SAMPLE_ASOF - 80 * 60000), summary: 'Citrix Azure US East: logon duration above threshold', source: 'pagerduty' },
-    { id: 'INC4181822', siteId: 'aws-mumbai', priority: 'P2', state: 'Resolved', openedAt: iso(Date.UTC(2026, 9, 1, 6, 5)), resolvedAt: iso(Date.UTC(2026, 9, 1, 8, 20)), summary: 'Citrix AWS Mumbai: StoreFront enumeration slow, sessions dropping', source: 'servicenow' },
-    { id: 'INC4180377', siteId: 'aws-singapore', priority: 'P3', state: 'Resolved', openedAt: iso(Date.UTC(2026, 8, 26, 3, 10)), resolvedAt: iso(Date.UTC(2026, 8, 26, 4, 25)), summary: 'Citrix AWS Singapore: intermittent disconnects', source: 'pagerduty' },
+    { id: 'INC4182390', siteId: 'azure-us-east', priority: 'P2', state: 'Open', openedAt: iso(SAMPLE_ASOF - 95 * 60000), summary: 'Citrix Azure US East: session launches failing, VDAs unregistering', source: 'servicenow', ircManaged: true },
+    { id: 'PD-20417', siteId: 'azure-us-east', priority: 'P3', state: 'Open', openedAt: iso(SAMPLE_ASOF - 80 * 60000), summary: 'Citrix Azure US East: logon duration above threshold', source: 'pagerduty', ircManaged: true },
+    { id: 'INC4181822', siteId: 'aws-mumbai', priority: 'P2', state: 'Resolved', openedAt: iso(Date.UTC(2026, 9, 1, 6, 5)), resolvedAt: iso(Date.UTC(2026, 9, 1, 8, 20)), summary: 'Citrix AWS Mumbai: StoreFront enumeration slow, sessions dropping', source: 'servicenow', ircManaged: true },
+    { id: 'INC4180377', siteId: 'aws-singapore', priority: 'P3', state: 'Resolved', openedAt: iso(Date.UTC(2026, 8, 26, 3, 10)), resolvedAt: iso(Date.UTC(2026, 8, 26, 4, 25)), summary: 'Citrix AWS Singapore: intermittent disconnects', source: 'pagerduty', ircManaged: true },
   ];
+  // Single-user Citrix tickets: one agent's desktop or profile, not the platform.
+  const SINGLE = ['User unable to launch Citrix desktop', 'Citrix session frozen for one agent', 'Profile not loading in Citrix for one user', 'Agent disconnected from Citrix session'];
+  let n = 4182500;
+  for (let d = 13; d >= 0; d--) {
+    sites.forEach((s, k) => {
+      if ((d * 7 + k * 3) % 5 !== 0) return;
+      const opened = SAMPLE_ASOF - d * 86400000 - ((k * 37 + d * 11) % 20) * H;
+      const resolved = d === 0 && k % 2 === 0 ? undefined : iso(opened + (1 + (k % 4)) * H);
+      incidents.push({ id: `INC${n++}`, siteId: s.id, priority: 'P4', state: resolved ? 'Resolved' : 'Open', openedAt: iso(opened), resolvedAt: resolved,
+        summary: `Citrix ${s.platform} ${s.region}: ${SINGLE[(d + k) % SINGLE.length]}`, source: 'servicenow', ircManaged: false });
+    });
+  }
   return { asOf: iso(SAMPLE_ASOF + 15 * 60000), live: false, sites, incidents, sampleRegions: 'Singapore follows the JTOCC charts; other regions are illustrative.' };
 }

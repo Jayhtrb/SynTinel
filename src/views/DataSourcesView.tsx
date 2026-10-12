@@ -18,7 +18,7 @@ export function DataSourcesView({ states, error, health }: { states: ConnectorSt
   return (
     <>
       <Box>
-        <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Data sources</Typography>
+        <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Integrations</Typography>
         <Typography variant="caption" color="text.secondary">
           {LIVE
             ? error ? `Gateway unreachable (${error}). Showing sample data.` : `${connected} of ${CONNECTORS.length} tools connected through the gateway.`

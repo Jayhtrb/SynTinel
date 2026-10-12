@@ -41,7 +41,7 @@ interface GatewayHealth {
   asOf: string;
   sources: ConnectorId[];
   services: { name: string; status: SvcStatus; errorRate?: number; throughput?: number; since?: string; source: ConnectorId }[];
-  incidents: { id: string; service: string; priority: Incident['priority']; state: Incident['state']; openedAt: string; resolvedAt?: string; summary: string; source: ConnectorId; url?: string }[];
+  incidents: { id: string; service: string; priority: Incident['priority']; state: Incident['state']; openedAt: string; resolvedAt?: string; summary: string; source: ConnectorId; url?: string; ircManaged?: boolean }[];
 }
 
 /** Lays gateway signals over the service catalog. Names match case- and punctuation-insensitively. */
@@ -67,9 +67,11 @@ export function mergeHealth(g: GatewayHealth): HealthData {
     const hits = byName.get(norm(inc.service));
     if (!hits) { unmapped++; continue; }
     for (const h of hits) {
-      incidents.push({ ...inc, service: h.name, serviceId: h.id, portfolio: h.portfolio });
-      if (inc.state === 'Open') {
-        // An open P1/P2 marks the service down, lower priorities mark it degraded.
+      // Gateways should send ircManaged; without it, P1/P2 is treated as a major incident.
+      const ircManaged = inc.ircManaged ?? (inc.priority === 'P1' || inc.priority === 'P2');
+      incidents.push({ ...inc, ircManaged, service: h.name, serviceId: h.id, portfolio: h.portfolio });
+      if (inc.state === 'Open' && ircManaged) {
+        // Only IRC-managed (major) incidents change a service's health; single-user tickets do not.
         h.status = worstSvc(h.status, inc.priority === 'P1' || inc.priority === 'P2' ? 'down' : 'degraded');
         h.impact ??= inc.summary;
         if (!h.since || inc.openedAt < h.since) h.since = inc.openedAt;

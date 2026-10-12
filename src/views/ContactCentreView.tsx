@@ -8,6 +8,7 @@ import { HubAdherence } from '../components/Platform';
 import { TrendCard } from '../components/TrendCard';
 import type { Snapshot } from '../data/types';
 import { assess } from '../lib/status';
+import { FONT } from '../theme';
 
 export function ContactCentreView({ snap, date, onDate, liveSections }: { snap: Snapshot; date: string; onDate: (d: string) => void; liveSections: string[] }) {
   const [app, setApp] = useState<AppFilter>('All');
@@ -20,6 +21,10 @@ export function ContactCentreView({ snap, date, onDate, liveSections }: { snap: 
 
   return (
     <>
+      <Box>
+        <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Contact Centre Watch</Typography>
+        <Typography variant="caption" color="text.secondary">Queues, service levels and staffing for every client, so you can see where customers are waiting and why.</Typography>
+      </Box>
       <FilterBar app={app} onApp={setApp} date={date} onDate={onDate} query={query} onQuery={setQuery} logins={snap.logins} />
       <KpiRow snap={snap} />
       <PerformanceTable rows={rows} scope={app === 'All' ? 'All applications' : app} />

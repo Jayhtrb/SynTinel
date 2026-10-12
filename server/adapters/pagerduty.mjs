@@ -23,6 +23,8 @@ export async function health({ days }) {
         openedAt: i.created_at,
         resolvedAt: i.status === 'resolved' ? (i.resolved_at ?? i.last_status_change_at) : undefined,
         summary: i.title,
+        // PagerDuty incidents are platform alerts; high urgency or P1/P2 counts as IRC-managed.
+        ircManaged: i.urgency === 'high' || /^P[12]$/.test(i.priority?.summary ?? ''),
         source: id,
         url: i.html_url,
       });

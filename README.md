@@ -7,13 +7,14 @@ React 18 · TypeScript · Vite · Material UI · Recharts · Lucide. Gateway: No
 
 ## Views
 
-- **Service health** – portfolios with red / amber / green health. Select one to see its affected
+- **Service Watch** – the six portfolios (Customer Service / CS, Collections / CX, eChat, Fraud,
+  Risk, Debt Management / DM) with red / amber / green health. Select one to see its affected
   services, a short impact description, and the incident trend. Select a service row to narrow the
   trend to that service.
-- **Citrix** – active sessions per region for Citrix Cloud on AWS and Azure, compared with the same
+- **Citrix Watch** – active sessions per region for Citrix Cloud on AWS and Azure, compared with the same
   hour last week, with Citrix incident windows marked on the chart and listed beside it.
-- **Contact centre** – queue, SLA, staffing, handle time, volume, logins and hub adherence.
-- **Data sources** – connection state for every tool and the setup steps.
+- **Contact Centre Watch** – queue, SLA, staffing, handle time, volume, logins and hub adherence.
+- **Integrations** – connection state for every tool and the setup steps.
 
 ## Run on sample data
 
@@ -58,6 +59,20 @@ your environment.
   `PORTFOLIO_RULES` in `src/data/health.ts` to tune this.
 - Tools are matched to `src/data/catalog.json` by service name, ignoring case and punctuation.
   Signals that match nothing are counted on the Data sources view.
+
+## IRC-Managed incidents
+
+Every incident trend has an **IRC-Managed** toggle. **Yes** shows major incidents run by the IRC
+(high priority, many users). **No** shows incidents raised by or for a single user. Only IRC-managed
+incidents change a service's or Citrix site's health; single-user tickets are shown but never turn
+anything amber or red. ServiceNow reads the flag from `SERVICENOW_IRC_FIELD`; PagerDuty treats high
+urgency or P1/P2 as IRC-managed.
+
+## Portfolios
+
+Defined in `PORTFOLIO_DEFS` (`src/data/health.ts`). Services from the mapping workbook were rolled up
+as follows: Notesviewer → Customer Service, "Debt Management / Collections" → Debt Management. No
+services are mapped to eChat yet.
 
 ## Citrix rules
 

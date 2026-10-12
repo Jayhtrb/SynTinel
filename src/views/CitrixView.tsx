@@ -3,7 +3,7 @@ import { Box, ToggleButton, ToggleButtonGroup, Typography, useTheme } from '@mui
 import { ExternalLink } from 'lucide-react';
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Tile } from '../components/KpiRow';
-import { Num, Panel, Sparkline, StatusIcon, StatusPill } from '../components/ui';
+import { IrcToggle, Num, Panel, Sparkline, StatusIcon, StatusPill } from '../components/ui';
 import { connectorName } from '../connectors/registry';
 import { analyse, chartRows, CITRIX_RULES, type CitrixData, type CitrixIncident, type Platform, type SiteView } from '../data/citrix';
 import { duration } from '../data/health';
@@ -47,7 +47,7 @@ function SiteCard({ s, selected, onSelect }: { s: SiteView; selected: boolean; o
       </Box>
       <Typography variant="caption" sx={{ color: dropped ? ops.status[s.status] : 'text.secondary', fontWeight: dropped ? 600 : 400 }}>
         {s.delta === null ? 'No comparison' : <><Num>{pct(s.delta)}</Num> vs last week</>} · peak <Num>{fmt(s.peak24h)}</Num> in 24h
-        {s.open.length > 0 && <> · <Box component="span" sx={{ color: ops.status[s.status], fontWeight: 600 }}>{s.open.length} open incident{s.open.length > 1 ? 's' : ''}</Box></>}
+        {s.open.length > 0 && <> · <Box component="span" sx={{ color: ops.status[s.status], fontWeight: 600 }}>{s.open.length} open major incident{s.open.length > 1 ? 's' : ''}</Box></>}
       </Typography>
     </Box>
   );
@@ -83,17 +83,18 @@ function IncidentList({ incidents, asOf, sites, empty }: { incidents: CitrixInci
   );
 }
 
-function SiteDetail({ s, data, sites }: { s: SiteView; data: CitrixData; sites: SiteView[] }) {
+function SiteDetail({ s, data, sites, irc, onIrc }: { s: SiteView; data: CitrixData; sites: SiteView[]; irc: boolean; onIrc: (v: boolean) => void }) {
   const { ops } = useTheme();
   const [days, setDays] = useState(7);
   const rows = useMemo(() => chartRows(s, days), [s, days]);
   const [from, to] = [rows[0]?.ts ?? 0, rows[rows.length - 1]?.ts ?? 0];
   const asOfMs = new Date(data.asOf).getTime();
-  const bands = s.incidents
+  const siteIncidents = s.incidents.filter((i) => i.ircManaged === irc);
+  const bands = siteIncidents
     .map((i) => ({ i, x1: Math.max(from, new Date(i.openedAt).getTime()), x2: Math.min(to, i.resolvedAt ? new Date(i.resolvedAt).getTime() : asOfMs) }))
     .filter((b) => b.x2 > from && b.x1 < to)
     .map((b) => ({ ...b, x2: Math.min(to, Math.max(b.x2, b.x1 + 3600000)) })); // keep short incidents visible
-  const inWindow = s.incidents.filter((i) => new Date(i.resolvedAt ?? data.asOf).getTime() >= from).sort((a, b) => (a.state === b.state ? b.openedAt.localeCompare(a.openedAt) : a.state === 'Open' ? -1 : 1));
+  const inWindow = siteIncidents.filter((i) => new Date(i.resolvedAt ?? data.asOf).getTime() >= from).sort((a, b) => (a.state === b.state ? b.openedAt.localeCompare(a.openedAt) : a.state === 'Open' ? -1 : 1));
   const tick = { fill: ops.muted, fontSize: 11, fontFamily: FONT.mono };
   // One tick per day at midnight ET (every 4 hours on the 24-hour view), so labels never repeat.
   const step = days === 1 ? 4 * 3600000 : 86400000;
@@ -108,6 +109,7 @@ function SiteDetail({ s, data, sites }: { s: SiteView; data: CitrixData; sites: 
       action={
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
           <StatusPill status={s.status} label={LABEL[s.status]} />
+          <IrcToggle value={irc} onChange={onIrc} />
           <ToggleButtonGroup size="small" exclusive value={days} onChange={(_, v) => v && setDays(v)} aria-label="Chart period">
             {PERIODS.map((p) => <ToggleButton key={p.days} value={p.days}>{p.label}</ToggleButton>)}
           </ToggleButtonGroup>
@@ -118,7 +120,7 @@ function SiteDetail({ s, data, sites }: { s: SiteView; data: CitrixData; sites: 
           <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: 0.5, mb: 1 }}>
             <Legend swatch={<Box sx={{ width: 14, borderTop: `2.5px solid ${ops.accent}` }} />} label="Established sessions" value={fmt(s.current)} />
             <Legend swatch={<Box sx={{ width: 14, borderTop: `2px dashed ${ops.muted}` }} />} label="Same hour last week" value={fmt(s.baseline)} />
-            <Legend swatch={<Box sx={{ width: 12, height: 10, bgcolor: ops.statusSoft.critical, border: `1px solid ${ops.status.critical}` }} />} label="Incident window" />
+            <Legend swatch={<Box sx={{ width: 12, height: 10, bgcolor: ops.statusSoft.critical, border: `1px solid ${ops.status.critical}` }} />} label={irc ? 'Major incident window' : 'Single-user incident window'} />
           </Box>
           <Box sx={{ height: { xs: 240, xl: 300 } }} role="img" aria-label={`${s.platform} ${s.region} sessions over ${days} days with ${bands.length} incident windows marked`}>
             <ResponsiveContainer width="100%" height="100%">
@@ -140,8 +142,8 @@ function SiteDetail({ s, data, sites }: { s: SiteView; data: CitrixData; sites: 
           </Box>
         </Box>
         <Box sx={{ p: 2.25, borderLeft: { lg: `1px solid ${ops.line}` }, borderTop: { xs: `1px solid ${ops.line}`, lg: 0 }, minWidth: 0 }}>
-          <Typography variant="overline" color="text.secondary">Incidents for this site</Typography>
-          <IncidentList incidents={inWindow} asOf={data.asOf} sites={sites} empty="No Citrix incidents for this site in the selected period." />
+          <Typography variant="overline" color="text.secondary">{irc ? 'Major incidents' : 'Single-user incidents'} for this site</Typography>
+          <IncidentList incidents={inWindow} asOf={data.asOf} sites={sites} empty={irc ? 'No major Citrix incidents for this site in the selected period.' : 'No single-user Citrix incidents for this site in the selected period.'} />
         </Box>
       </Box>
     </Panel>
@@ -164,15 +166,17 @@ export function CitrixView({ data }: { data: CitrixData }) {
 
   const total = (p: Platform) => sites.filter((s) => s.platform === p).reduce((a, s) => a + s.current, 0);
   const flagged = sites.filter((s) => s.status !== 'ok');
-  const open = data.incidents.filter((i) => i.state === 'Open');
-  const unassigned = open.filter((i) => !i.siteId);
+  const [irc, setIrc] = useState(true);
+  const openAll = data.incidents.filter((i) => i.state === 'Open');
+  const open = openAll.filter((i) => i.ircManaged);
+  const unassigned = openAll.filter((i) => !i.siteId && i.ircManaged === irc);
 
   return (
     <>
       <Box>
-        <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Citrix sessions</Typography>
+        <Typography sx={{ fontFamily: FONT.display, fontSize: '1.3rem', fontWeight: 650, lineHeight: 1.2 }}>Citrix Watch</Typography>
         <Typography variant="caption" color="text.secondary">
-          Active sessions by region for Citrix Cloud on AWS and Azure, set against open Citrix incidents. {data.live ? '' : data.sampleRegions}
+          Live session load for Citrix Cloud on AWS and Azure, region by region, set against Citrix incidents. {data.live ? '' : data.sampleRegions}
         </Typography>
       </Box>
 
@@ -183,8 +187,8 @@ export function CitrixView({ data }: { data: CitrixData }) {
         <Tile label="Sites flagged" value={`${flagged.length}`} unit={`of ${sites.length}`}
           status={flagged.some((s) => s.status === 'critical') ? 'critical' : flagged.length ? 'warning' : 'ok'}
           note={flagged.length ? flagged.map((s) => `${s.platform} ${s.region}`).join(', ') : 'All sites in line with last week'} />
-        <Tile label="Open Citrix incidents" value={`${open.length}`} status={open.some((i) => i.priority === 'P1') ? 'critical' : open.length ? 'warning' : 'ok'}
-          note={open.length ? `${open.filter((i) => i.priority <= 'P2').length} at P1 or P2` : 'None open'} />
+        <Tile label="Open major incidents" value={`${open.length}`} status={open.some((i) => i.priority === 'P1') ? 'critical' : open.length ? 'warning' : 'ok'}
+          note={`${openAll.length - open.length} single-user ticket${openAll.length - open.length === 1 ? '' : 's'} open`} />
       </Box>
 
       {(['AWS', 'Azure'] as Platform[]).map((p) => (
@@ -196,7 +200,7 @@ export function CitrixView({ data }: { data: CitrixData }) {
         </Box>
       ))}
 
-      {current && <SiteDetail s={current} data={data} sites={sites} />}
+      {current && <SiteDetail s={current} data={data} sites={sites} irc={irc} onIrc={setIrc} />}
 
       {unassigned.length > 0 && (
         <Panel title="Citrix incidents without a site" meta="Open incidents that mention Citrix but no platform and region">

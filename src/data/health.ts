@@ -29,12 +29,25 @@ export interface Incident {
   summary: string;
   source: ConnectorId;
   url?: string;
+  /** IRC-Managed: a major incident run by the Incident Response Centre (high priority, many users).
+   *  false = an incident raised by or for a single user. */
+  ircManaged: boolean;
 }
 
 export interface HealthData { asOf: string; live: boolean; services: ServiceHealth[]; incidents: Incident[]; unmapped: number }
 
 export const CATALOG = catalogJson as CatalogService[];
-export const PORTFOLIOS = [...new Set(CATALOG.map((s) => s.portfolio))];
+/** The portfolios shown, in order. `code` is the short name used on the floor. */
+export const PORTFOLIO_DEFS = [
+  { name: 'Customer Service', code: 'CS' },
+  { name: 'Collections', code: 'CX' },
+  { name: 'eChat', code: '' },
+  { name: 'Fraud', code: '' },
+  { name: 'Risk', code: '' },
+  { name: 'Debt Management', code: 'DM' },
+];
+export const PORTFOLIOS = PORTFOLIO_DEFS.map((p) => p.name);
+export const portfolioCode = (name: string) => PORTFOLIO_DEFS.find((p) => p.name === name)?.code ?? '';
 
 export const toStatus = (s: SvcStatus): Status => (s === 'down' ? 'critical' : s === 'degraded' ? 'warning' : 'ok');
 export const SVC_LABEL: Record<SvcStatus, string> = { down: 'Down', degraded: 'Degraded', healthy: 'Healthy' };
@@ -70,11 +83,11 @@ export function summarise(data: HealthData): PortfolioHealth[] {
     const status: SvcStatus = isCritical(down, services.length) ? 'down' : affected.length ? 'degraded' : 'healthy';
     return {
       name, services, affected, total: services.length, down, degraded: affected.length - down, status,
-      headline: affected.length === 0 ? 'No customer impact'
+      headline: services.length === 0 ? 'No services mapped to this portfolio yet' : affected.length === 0 ? 'No customer impact'
         : affected.length === 1 ? (affected[0].impact ?? `${affected[0].name} ${affected[0].status}`)
         : `${caps.slice(0, 3).join(', ')}${caps.length > 3 ? ` +${caps.length - 3} more` : ''} affected`,
     } as PortfolioHealth;
-  }).sort((a, b) => sev(b.status) - sev(a.status) || b.affected.length - a.affected.length || b.total - a.total);
+  }).sort((a, b) => sev(b.status) - sev(a.status) || b.affected.length - a.affected.length || Number(b.total > 0) - Number(a.total > 0));
 }
 
 /** Incident counts per bucket: hourly for 1 day, daily otherwise. */
@@ -116,10 +129,19 @@ const SAMPLE_ISSUES: [portfolio: string, service: string, status: SvcStatus, min
   ['Customer Service', 'CreditLookupService', 'degraded', 55, 'Credit line lookups are slow or timing out.', 'newrelic', 'P3'],
   ['Customer Service', 'RewardLookupService', 'degraded', 256, 'Rewards balance lookup is slow.', 'newrelic', 'P3'],
   ['Customer Service', 'getPhoneNumbers', 'degraded', 23, 'Customer phone numbers are intermittently not returned.', 'splunk', 'P3'],
-  ['Fraud', 'getFraudUpdate', 'degraded', 114, 'Fraud case updates are delayed.', 'newrelic', 'P2'],
-  ['Notesviewer', 'memoLookup', 'down', 37, 'Agents cannot retrieve account notes.', 'pagerduty', 'P1'],
-  ['Notesviewer', 'ManageMemoSvc', 'down', 35, 'Notes cannot be added or managed.', 'servicenow', 'P2'],
-  ['Notesviewer', 'memoupdate', 'down', 31, 'Updates to existing notes are failing.', 'servicenow', 'P2'],
+  ['Customer Service', 'memoLookup', 'degraded', 37, 'Account notes load slowly for agents.', 'splunk', 'P3'],
+  ['Fraud', 'getFraudUpdate', 'down', 114, 'Fraud case updates are failing.', 'pagerduty', 'P1'],
+  ['Fraud', 'UpdateInvestigations', 'down', 96, 'Investigators cannot update open fraud cases.', 'servicenow', 'P2'],
+];
+
+// Single-user tickets: one agent or one account affected. These never change a service's health.
+const SINGLE_USER = [
+  'Agent cannot load account in Workstation',
+  'Single account showing stale data',
+  'One cardholder unable to complete request',
+  'Agent receiving timeout on one screen',
+  'User reports error after login',
+  'Customer record not refreshing for one agent',
 ];
 
 function seeded(seed: number) {
@@ -142,27 +164,36 @@ export function sampleHealth(): HealthData {
 
   const incidents: Incident[] = [];
   let num = 4182300;
-  const push = (svc: CatalogService, openedMs: number, mins: number | null, pri: Incident['priority'], summary: string, source: ConnectorId) =>
+  const push = (svc: CatalogService, openedMs: number, mins: number | null, pri: Incident['priority'], summary: string, source: ConnectorId, ircManaged: boolean) =>
     incidents.push({
       id: `INC${String(num++).padStart(7, '0')}`, service: svc.name, serviceId: svc.id, portfolio: svc.portfolio, priority: pri,
       state: mins === null ? 'Open' : 'Resolved', openedAt: iso(openedMs), resolvedAt: mins === null ? undefined : iso(openedMs + mins * 60000),
-      summary, source,
+      summary, source, ircManaged,
     });
 
   const r = seeded(20261005);
   // History: affected services fail more often; a few healthy ones had isolated incidents.
-  const quiet = ['insertPayment', 'ManageMemoSvc', 'LMLookupSvc', 'getPayoffAmount', 'FDRLoginSvc', 'MWLetterSvc', 'promotionActivity']
+  const quiet = ['insertPayment', 'ManageMemoSvc', 'LMLookupSvc', 'getPayoffAmount', 'FDRLoginSvc', 'MWLetterSvc', 'promotionActivity', 'cxUpdate']
     .map((n) => CATALOG.find((s) => s.name === n)!).filter(Boolean);
+  const pool = [...issues.map((i) => i.svc), ...issues.map((i) => i.svc), ...quiet, ...CATALOG.filter((_, k) => k % 9 === 0)];
   for (let d = 29; d >= 0; d--) {
     const surge = d >= 8 && d <= 12 ? 1.9 : 1; // a rough week
+    const day = end - d * 86400000;
+    // IRC-managed major incidents
     for (const i of issues) {
-      if (r() < 0.2 * surge) push(i.svc, end - d * 86400000 - r() * 80000000, 20 + Math.round(r() * 200), r() < 0.2 ? 'P2' : 'P3', `${i.svc.name} errors above threshold`, i.src);
+      if (r() < 0.12 * surge) push(i.svc, day - r() * 80000000, 30 + Math.round(r() * 200), r() < 0.35 ? 'P1' : 'P2', `${i.svc.name} outage affecting multiple users`, i.src, true);
     }
     for (const q of quiet) {
-      if (r() < 0.035 * surge) push(q, end - d * 86400000 - r() * 80000000, 15 + Math.round(r() * 90), 'P4', `${q.name} latency alert`, 'newrelic');
+      if (r() < 0.02 * surge) push(q, day - r() * 80000000, 25 + Math.round(r() * 90), 'P2', `${q.name} unavailable for multiple users`, 'servicenow', true);
+    }
+    // Single-user tickets
+    const n = Math.round((3 + r() * 5) * surge);
+    for (let k = 0; k < n; k++) {
+      const svc = pool[Math.floor(r() * pool.length)];
+      push(svc, day - r() * 80000000, d === 0 && r() < 0.4 ? null : 30 + Math.round(r() * 600), r() < 0.5 ? 'P4' : 'P3', SINGLE_USER[Math.floor(r() * SINGLE_USER.length)], 'servicenow', false);
     }
   }
-  for (const i of issues) push(i.svc, new Date(i.since).getTime(), null, i.pri, i.impact, i.src);
+  for (const i of issues) push(i.svc, new Date(i.since).getTime(), null, i.pri, i.impact, i.src, i.pri <= 'P2');
   incidents.sort((a, b) => b.openedAt.localeCompare(a.openedAt));
   return { asOf: SAMPLE_ASOF, live: false, services, incidents: incidents.filter((x) => new Date(x.openedAt).getTime() <= end), unmapped: 0 };
 }

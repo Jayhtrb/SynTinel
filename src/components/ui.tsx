@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useTheme } from '@mui/material';
 import { AlertTriangle, CheckCircle2, MinusCircle, OctagonAlert } from 'lucide-react';
 import { STATUS_LABEL, type Status } from '../lib/status';
 import { FONT } from '../theme';
@@ -79,5 +79,20 @@ export function Sparkline({ values, color, height = 30 }: { values: number[]; co
       <path d={line} fill="none" stroke={color} strokeWidth={1.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       <circle cx={lx} cy={ly} r={2.4} fill={color} />
     </svg>
+  );
+}
+
+/** "IRC-Managed" filter shared by every incident trend: Yes = major incidents, No = single-user incidents. */
+export function IrcToggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+      <Tooltip title="Yes: major incidents run by the IRC (high priority, many users). No: incidents raised by or for a single user.">
+        <Typography variant="caption" color="text.secondary" tabIndex={0} sx={{ fontWeight: 600, whiteSpace: 'nowrap', cursor: 'help' }}>IRC-Managed</Typography>
+      </Tooltip>
+      <ToggleButtonGroup size="small" exclusive value={value ? 'yes' : 'no'} onChange={(_, v) => v && onChange(v === 'yes')} aria-label="IRC-Managed">
+        <ToggleButton value="yes">Yes</ToggleButton>
+        <ToggleButton value="no">No</ToggleButton>
+      </ToggleButtonGroup>
+    </Box>
   );
 }

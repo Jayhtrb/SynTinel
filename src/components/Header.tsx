@@ -5,12 +5,15 @@ import { STATUS_LABEL, type Status } from '../lib/status';
 import { FONT, type Mode } from '../theme';
 import { StatusIcon } from './ui';
 
+/** Brand line under the SynTinel name. */
+export const TAGLINE = 'Always on watch. Ahead of every impact.';
+
 export type View = 'health' | 'citrix' | 'contact' | 'sources';
 export const VIEWS: { key: View; label: string }[] = [
-  { key: 'health', label: 'Service health' },
-  { key: 'citrix', label: 'Citrix' },
-  { key: 'contact', label: 'Contact centre' },
-  { key: 'sources', label: 'Data sources' },
+  { key: 'health', label: 'Service Watch' },
+  { key: 'citrix', label: 'Citrix Watch' },
+  { key: 'contact', label: 'Contact Centre Watch' },
+  { key: 'sources', label: 'Integrations' },
 ];
 
 export function Header({ view, onView, system, reason, asOf, live, mode, onToggleMode }: {
@@ -30,10 +33,15 @@ export function Header({ view, onView, system, reason, asOf, live, mode, onToggl
         </Box>
         <Box sx={{ width: '1px', height: 22, bgcolor: ops.lineStrong }} />
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
-          <Radar size={19} color={ops.accent} aria-hidden />
-          <Typography component="h1" sx={{ fontFamily: FONT.display, fontStretch: '112%', fontWeight: 750, fontSize: '1.15rem', letterSpacing: '0.01em' }}>
-            Syn<Box component="span" sx={{ color: ops.accent }}>Tinel</Box>
-          </Typography>
+          <Radar size={22} color={ops.accent} aria-hidden />
+          <Box>
+            <Typography component="h1" sx={{ fontFamily: FONT.display, fontStretch: '112%', fontWeight: 750, fontSize: '1.15rem', letterSpacing: '0.01em', lineHeight: 1.1 }}>
+              Syn<Box component="span" sx={{ color: ops.accent }}>Tinel</Box>
+            </Typography>
+            <Typography sx={{ fontSize: '0.66rem', fontWeight: 500, letterSpacing: '0.06em', color: 'text.secondary', lineHeight: 1.3, whiteSpace: 'nowrap', display: { xs: 'none', sm: 'block' } }}>
+              {TAGLINE}
+            </Typography>
+          </Box>
         </Box>
       </Box>
 

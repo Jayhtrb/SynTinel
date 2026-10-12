@@ -1,45 +1,45 @@
 [
  {
-  "id": "notesviewer-memomanageupdate",
+  "id": "customer-service-memomanageupdate",
   "name": "memoManageUpdate",
   "capability": "Memo Notes Services",
   "description": "Manages and updates customer or account memo/notes information.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-memolookup",
+  "id": "customer-service-memolookup",
   "name": "memoLookup",
   "capability": "Memo Notes Services",
   "description": "Retrieves customer or account memo/notes information.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-managememosvc-manage",
+  "id": "customer-service-managememosvc-manage",
   "name": "ManageMemoSvc.Manage",
   "capability": "Memo Notes Services",
   "description": "Executes memo-management operations for customer or account notes.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-managememosvc",
+  "id": "customer-service-managememosvc",
   "name": "ManageMemoSvc",
   "capability": "Memo Notes Services",
   "description": "Provides memo-management operations for customer or account notes.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-memoupdate",
+  "id": "customer-service-memoupdate",
   "name": "memoupdate",
   "capability": "Memo Notes Services",
   "description": "Updates customer or account memo/notes information.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-vpmemoupdtservice",
+  "id": "customer-service-vpmemoupdtservice",
   "name": "VpMemoUpdtService",
   "capability": "Memo Notes Services",
   "description": "Updates VP-related memo or notes information.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
   "id": "customer-service-insertpayment",
@@ -168,18 +168,18 @@
   "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-updatenotes",
+  "id": "customer-service-updatenotes",
   "name": "updateNotes",
   "capability": "Other",
   "description": "Provides middleware integration or processing for a specific downstream application capability.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
-  "id": "notesviewer-notateactivitysvc",
+  "id": "customer-service-notateactivitysvc",
   "name": "NotateActivitySvc",
   "capability": "Other",
   "description": "Provides middleware integration or processing for a specific downstream application capability.",
-  "portfolio": "Notesviewer"
+  "portfolio": "Customer Service"
  },
  {
   "id": "customer-service-halolookupservice",
@@ -189,11 +189,11 @@
   "portfolio": "Customer Service"
  },
  {
-  "id": "debt-management-collections-getpayoffamount",
+  "id": "debt-management-getpayoffamount",
   "name": "getPayoffAmount",
   "capability": "Other",
   "description": "Retrieves the current payoff amount for an account.",
-  "portfolio": "Debt Management / Collections"
+  "portfolio": "Debt Management"
  },
  {
   "id": "customer-service-liteupdate",
@@ -203,11 +203,11 @@
   "portfolio": "Customer Service"
  },
  {
-  "id": "debt-management-collections-offerdebit",
+  "id": "debt-management-offerdebit",
   "name": "offerDebit",
   "capability": "Other",
   "description": "Provides middleware integration or processing for a specific downstream application capability.",
-  "portfolio": "Debt Management / Collections"
+  "portfolio": "Debt Management"
  },
  {
   "id": "customer-service-updateregflag",
@@ -1029,17 +1029,17 @@
   "portfolio": "Customer Service"
  },
  {
-  "id": "debt-management-collections-getmisclkpupd",
+  "id": "debt-management-getmisclkpupd",
   "name": "getMiscLkpUpd",
   "capability": "Delinquent Services",
   "description": "Retrieves information from a downstream system for the consuming application.",
-  "portfolio": "Debt Management / Collections"
+  "portfolio": "Debt Management"
  },
  {
-  "id": "debt-management-collections-infoupdate",
+  "id": "debt-management-infoupdate",
   "name": "infoUpdate",
   "capability": "Delinquent Services",
   "description": "Updates delinquent-account lookup, status, or collections-related processing.",
-  "portfolio": "Debt Management / Collections"
+  "portfolio": "Debt Management"
  }
 ]
