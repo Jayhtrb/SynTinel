@@ -13,7 +13,12 @@ React 18 · TypeScript · Vite · Material UI · Recharts · Lucide. Gateway: No
   trend to that service.
 - **Citrix Watch** – active sessions per region for Citrix Cloud on AWS and Azure, compared with the same
   hour last week, with Citrix incident windows marked on the chart and listed beside it.
-- **Contact Centre Watch** – queue, SLA, staffing, handle time, volume, logins and hub adherence.
+- **Contact Centre Watch** – rebuilt on the Verint Real-Time Operations Summary. Four sub-views
+  (keys 1–4): Live interval (KPIs, hub adherence by International / Hybrid / Virtual, client
+  staffing and volume), Weekly staffing (pick a day of the last seven), Queues & logins (JTOCC
+  telephony) and Unmapped orgs. Selecting a hub or a client opens a drill-down panel with hourly
+  adherence, productivity, staffing by site and actual vs forecast staffing. A Present button
+  takes the page full screen for demos.
 - **Integrations** – connection state for every tool and the setup steps.
 
 ## Run on sample data
@@ -38,7 +43,7 @@ For production, `npm run build` and run the gateway; it also serves `dist/`.
 | Splunk | `server/adapters/splunk.mjs` | log error counts per service |
 | Citrix Cloud | `server/adapters/citrix.mjs` | sessions per site (Monitor OData or JSON feed) |
 | Avaya CMS | `server/adapters/avaya.mjs` | queue, active calls, SLA (JSON feed) |
-| Verint | `server/adapters/verint.mjs` | workforce and hub figures (JSON feed) |
+| Verint | `server/adapters/verint.mjs` | Contact Centre Watch via `VERINT_SUMMARY_URL` (JSON shaped like `VerintData`) |
 | Tableau | `server/adapters/tableau.mjs` | published views as data |
 
 To add another tool, add `server/adapters/<name>.mjs` exporting `id`, `configured()` and

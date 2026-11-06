@@ -2,6 +2,7 @@
 //   GET /api/status                    connector state
 //   GET /api/health?days=30            service signals + incidents
 //   GET /api/citrix?days=21            Citrix sessions per site + Citrix incidents
+//   GET /api/verint                    Verint real-time summary (hubs, clients, weekly, unmapped)
 //   GET /api/contact-centre?date=...   telephony and workforce sections
 // Run: node server/index.mjs   (Node 18+, no dependencies). In production it also serves dist/.
 import http from 'node:http';
@@ -74,6 +75,11 @@ const routes = {
       return { ...i, siteId: site?.id ?? null };
     });
     return { asOf: new Date().toISOString(), sites, incidents: out };
+  }),
+  '/api/verint': async () => cached('verint', async () => {
+    // Each adapter may return any of: asOf, intervalLabel, intervalDate, view, kpis, hubs, clients, weekly, unmapped.
+    const parts = (await Promise.all(adapters.map((a) => call(a, 'verint', {})))).filter(Boolean);
+    return Object.assign({}, ...parts);
   }),
   '/api/contact-centre': async (q) => cached(`cc:${q.get('date')}`, async () => {
     const parts = (await Promise.all(adapters.map((a) => call(a, 'contactCentre', { date: q.get('date') })))).filter(Boolean);

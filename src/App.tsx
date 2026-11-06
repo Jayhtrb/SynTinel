@@ -4,7 +4,7 @@ import { Header, VIEWS, type View } from './components/Header';
 import { summarise } from './data/health';
 import { DATE_OPTIONS } from './data/snapshot';
 import { analyse } from './data/citrix';
-import { useCitrix, useConnectorStatus, useContactCentre, useHealth } from './data/source';
+import { useCitrix, useConnectorStatus, useContactCentre, useHealth, useVerint } from './data/source';
 import { slaStatus, THRESHOLDS, worst, type Status } from './lib/status';
 import { buildTheme, type Mode } from './theme';
 import { CitrixView } from './views/CitrixView';
@@ -37,8 +37,9 @@ export default function App() {
   const go = (v: View) => { setView(v); try { history.replaceState(null, '', `#${v}`); } catch { /* ignore */ } window.scrollTo({ top: 0 }); };
 
   const { data: health } = useHealth();
-  const { snap, liveSections } = useContactCentre(date);
+  const { snap } = useContactCentre(date);
   const { data: citrix } = useCitrix();
+  const { data: verint } = useVerint();
   const { data: status, error: statusError } = useConnectorStatus();
 
   const { system, reason } = useMemo(() => {
@@ -67,7 +68,7 @@ export default function App() {
         }}>
           {view === 'health' && <ServiceHealthView data={health} />}
           {view === 'citrix' && <CitrixView data={citrix} />}
-          {view === 'contact' && <ContactCentreView snap={snap} date={date} onDate={setDate} liveSections={liveSections} />}
+          {view === 'contact' && <ContactCentreView verint={verint} snap={snap} date={date} onDate={setDate} />}
           {view === 'sources' && <DataSourcesView states={status?.connectors ?? null} error={statusError} health={health} />}
         </Box>
       </Box>

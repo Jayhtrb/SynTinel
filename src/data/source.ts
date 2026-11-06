@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CATALOG, norm, sampleHealth, worstSvc, type ConnectorId, type HealthData, type Incident, type ServiceHealth, type SvcStatus } from './health';
 import { sampleCitrix, type CitrixData } from './citrix';
 import { getSnapshot } from './snapshot';
+import { sampleVerint, type VerintData } from './verint';
 import type { Snapshot } from './types';
 
 /*
@@ -113,6 +114,16 @@ export function useCitrix(): { data: CitrixData; error: string | null } {
   const { data, error } = usePolled<Omit<CitrixData, 'live'>>(LIVE ? '/citrix?days=21' : null);
   // Without session data there is nothing to chart, so stay on sample until a site arrives.
   return { data: data && data.sites?.length ? { ...data, live: true } : sample, error };
+}
+
+/* ----- Verint (Contact Centre Watch) ----- */
+
+export function useVerint(): { data: VerintData; live: boolean; error: string | null } {
+  const sample = useMemo(sampleVerint, []);
+  const { data, error } = usePolled<Partial<VerintData>>(LIVE ? '/verint' : null);
+  // Live sections replace the sample one by one, so a partial feed still shows a complete page.
+  const live = !!data && Object.values(data).some((v) => v != null);
+  return { data: live ? ({ ...sample, ...Object.fromEntries(Object.entries(data!).filter(([, v]) => v != null)) } as VerintData) : sample, live, error };
 }
 
 /* ----- connector status ----- */
